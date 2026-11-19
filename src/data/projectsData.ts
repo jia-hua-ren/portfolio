@@ -52,6 +52,15 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/jia-hua-ren/todoleveling",
   },
   {
+    title: "Linked, Indeed!",
+    description:
+      "A Chrome extension built to help me apply for jobs. On clicking the extension, it scans the current website I am on, takes the relavant job information (like salary, location, etc.), and provides a quick copy-paste function so I can save it to a spreadsheet. Supports Indeed, Greenhouse, LinkedIn, and Ashby. Built with JavaScript. Published to the Chrome Extension Store.",
+    image: "/portfolio/projects/linkedindeed.png",
+    tags: ["JavaScript", "Chrome Extension", "HTML/CSS"],
+    url: "https://chromewebstore.google.com/detail/linked-indeed/mkjfhangliapdjidllfldlgcjdccfaoc",
+    githubUrl: "https://github.com/jia-hua-ren/LinkedIndeed",
+  },
+  {
     title: "Student Information System",
     description:
       "Designed and implemented relational database schemas with various integrity constraints for a fictional college's student and course information, which can be accessed through a Java CLI",
