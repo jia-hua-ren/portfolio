@@ -11,8 +11,6 @@ type Star = {
   animationDuration: number;
 };
 
-// stars have id, size, x, y, delay, animation time
-
 type Meteor = {
   id: number;
   size: number;
@@ -25,8 +23,30 @@ type Meteor = {
 export const StarBackground = () => {
   const [stars, setStars] = useState<Star[]>([]);
   const [meteors, setMeteors] = useState<Meteor[]>([]);
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
+    // Check initial theme
+    const checkTheme = () => {
+      setIsDarkMode(document.documentElement.classList.contains("dark"));
+    };
+
+    checkTheme();
+
+    // Watch for theme changes
+    const observer = new MutationObserver(checkTheme);
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isDarkMode) return;
+
     generateStars();
     generateMeteors();
 
@@ -37,16 +57,16 @@ export const StarBackground = () => {
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [isDarkMode]);
 
   const generateStars = () => {
-    const numberOfStars: number = Math.floor(
-      (window.innerWidth * window.innerHeight) / 10000
+    const numberOfStars = Math.floor(
+      (window.innerWidth * window.innerHeight) / 10000,
     );
 
     const newStars: Star[] = [];
 
-    for (let i: number = 0; i < numberOfStars; i++) {
+    for (let i = 0; i < numberOfStars; i++) {
       newStars.push({
         id: i,
         size: Math.random() * 3 + 1,
@@ -61,11 +81,11 @@ export const StarBackground = () => {
   };
 
   const generateMeteors = () => {
-    const numberOfMeteors: number = 4;
+    const numberOfMeteors = 4;
 
     const newMeteors: Meteor[] = [];
 
-    for (let i: number = 0; i < numberOfMeteors; i++) {
+    for (let i = 0; i < numberOfMeteors; i++) {
       newMeteors.push({
         id: i,
         size: Math.random() * 2 + 1,
@@ -78,6 +98,9 @@ export const StarBackground = () => {
 
     setMeteors(newMeteors);
   };
+
+  // Don't render anything in light mode
+  if (!isDarkMode) return null;
 
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
@@ -101,7 +124,7 @@ export const StarBackground = () => {
           key={meteor.id}
           className="meteor animate-meteor"
           style={{
-            width: meteor.size * 50 + "px", // * 50 for larger meteors
+            width: meteor.size * 50 + "px",
             height: meteor.size + "px",
             left: meteor.x + "%",
             top: meteor.y + "%",
