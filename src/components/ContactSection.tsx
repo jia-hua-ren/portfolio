@@ -36,7 +36,7 @@ export const ContactSection = () => {
             <div className="text-left">
               <h4 className="font-medium"> Location </h4>
               <a className="text-muted-foreground hover:text-primary transition-colors">
-                Alhambra, CA
+                Corona, CA
               </a>
             </div>
           </div>
