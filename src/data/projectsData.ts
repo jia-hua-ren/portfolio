@@ -9,27 +9,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Code&Grow",
+    title: "Linked, Indeed!",
     description:
-      "A website for helping users learn programming languages through online lessons, built-in code editor for practice, and AI feedback. Created with a team of 6 practicing Agile development.",
-    image: "/portfolio/projects/codegrow.png",
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "React",
-      "JavaScript",
-      "Agile",
-    ],
-    url: "https://project-pj05-codegrow.vercel.app/",
-    githubUrl: "#",
+      "A Chrome extension built to help me apply for jobs. On clicking the extension, it scans the current website I am on, takes the relavant job information (like salary, location, etc.), and provides a quick copy-paste function so I can save it to a spreadsheet. Supports Indeed, Greenhouse, LinkedIn, and Ashby. Built with JavaScript. Published to the Chrome Extension Store.",
+    image: "/portfolio/projects/linkedindeed.png",
+    tags: ["JavaScript", "Chrome Extension", "HTML/CSS", "UI"],
+    url: "https://chromewebstore.google.com/detail/linked-indeed/mkjfhangliapdjidllfldlgcjdccfaoc",
+    githubUrl: "https://github.com/jia-hua-ren/LinkedIndeed",
   },
+
   {
     title: "MerkleDB optimized blockchain storage database",
     description:
       "A capstone project with 5 people, mentored by Aaron Buchwald from AvaLabs. A database system that is built upon AvalanchGo's interface, which utilizes the merkle tree's own structure to store on disk directly, bypassing the need for an often inefficient key-value store.",
     image: "/portfolio/projects/avalution.png",
-    tags: ["Go", "File Systems", "Database", "Blockchain"],
+    tags: ["Go", "Agile", "File Systems", "Database", "Blockchain"],
     url: "https://capstone.cs.ucsb.edu/teams.html#team10",
     githubUrl: "https://github.com/jlang61/avalution",
   },
@@ -52,13 +46,20 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/jia-hua-ren/todoleveling",
   },
   {
-    title: "Linked, Indeed!",
+    title: "Code&Grow",
     description:
-      "A Chrome extension built to help me apply for jobs. On clicking the extension, it scans the current website I am on, takes the relavant job information (like salary, location, etc.), and provides a quick copy-paste function so I can save it to a spreadsheet. Supports Indeed, Greenhouse, LinkedIn, and Ashby. Built with JavaScript. Published to the Chrome Extension Store.",
-    image: "/portfolio/projects/linkedindeed.png",
-    tags: ["JavaScript", "Chrome Extension", "HTML/CSS"],
-    url: "https://chromewebstore.google.com/detail/linked-indeed/mkjfhangliapdjidllfldlgcjdccfaoc",
-    githubUrl: "https://github.com/jia-hua-ren/LinkedIndeed",
+      "A website for helping users learn programming languages through online lessons, built-in code editor for practice, and AI feedback. Created with a team of 6 practicing Agile development.",
+    image: "/portfolio/projects/codegrow.png",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "React",
+      "JavaScript",
+      "Agile",
+    ],
+    url: "https://project-pj05-codegrow.vercel.app/",
+    githubUrl: "#",
   },
   {
     title: "Student Information System",
